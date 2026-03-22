@@ -1,0 +1,32 @@
+# Large binary/data files
+dataset/
+engine/stockfish
+engine/w64devkit.zip
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude internal
+.claude/
+last_message.txt
+history.txt

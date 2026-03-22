@@ -1,0 +1,16 @@
+LC0 사용
+
+1. LC0의 뉴런 출력값 확인 (Viewer)
+- leela2onnx 명령어의 onnx2pytorch 옵션을 사용하여 pb.gz 파일을 pytorch에서 사용할 수 있게 변경 (./lc0 leela2onnx --input=network.pb.gz --output=network.onnx --onnx2pytorch)
+- show_structure.py: nnue의 구조를 그림으로 출력
+- show_output.py: FEN을 입력받아 nnue의 최종 출력 이전의 출력을 히트맵으로 출력
+
+2. 데이터 셋 준비(dataset)
+- FEN 데이터 셋 준비
+
+3. 뉴런 별로 포지션 분류 (Classification)
+- 뉴런 별로 출력값이 기준값을 넘으면 해당 포지션을 results 폴더 안의 뉴런 폴더에다가 분류  
+
+3. 포지션 별로 공통점 추출 (Pattern_Extractor)
+- position_to_vector.py: 포지션 벡터화하여 텍스트파일에 기록
+- 벡터 형식: 위치(12x64) + 기물이 공격하는 칸(12X64) + 기물 공격 보호 관계 (12X12: 각 기물(12)별 공격(6) + 보호(6)) + 전통적인 가치들
